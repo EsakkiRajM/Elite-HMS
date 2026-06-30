@@ -1,6 +1,6 @@
 import React from 'react'
 import './LoadingPage.css'
-import LoadingImage from '../assets/LoadingImage/SearchDoctor.svg'
+import LoadingImage from '../../assets/LoadingImage/SearchDoctor.svg'
 
 function LoadingPage() {
   return (
@@ -24,12 +24,8 @@ function LoadingPage() {
       <div className="animate-pulse text-gray-400 font-medium">
       <h2>Loading Please Wait...</h2>
       </div>
-        {/* <h2>Loading...</h2>
-        <p>Please wait while we prepare your data.</p> */}
 
-        {/* <div className="spinner"></div> */}
-
-      </div>
+    </div>
     </div>
   );
 }
