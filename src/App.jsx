@@ -1,8 +1,11 @@
 import React from 'react'
+import LoadingPage from './components/LoadingPage'
 
 const App = () => {
   return (
-    <div>App</div>
+    <div>
+    <LoadingPage />
+    </div>
   )
 }
 
