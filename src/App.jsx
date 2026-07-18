@@ -1,10 +1,10 @@
 import React from 'react'
-import LoadingPage from './components/LoadingPage/LoadingPage'
+import LoginPage from './components/LoadingPage/LoginPage/LoginPage'
 
 const App = () => {
   return (
     <div>
-    <LoadingPage />
+    <LoginPage />
     </div>
   )
 }
