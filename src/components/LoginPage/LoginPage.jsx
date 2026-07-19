@@ -2,6 +2,7 @@ import React, { useState } from "react";
 import FrontPageImage from "../../assets/FrontPage/Front-Page-Image.png";
 
 import {
+  Button,
   FormControl,
   IconButton,
   InputAdornment,
@@ -12,6 +13,7 @@ import {
 
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
+import { Formik } from "formik";
 
 const LoginPage = () => {
   const [showPassword, setShowPassword] = useState(false);
@@ -50,39 +52,91 @@ const LoginPage = () => {
               </h1>
 
               <p className="text-gray-500 mb-8">Sign in to continue</p>
-              <div className="mb-4">
-                <TextField
-                  fullWidth
-                  label="Username"
-                  variant="outlined"
-                  className="mb-5"
-                />
-              </div>
-              <div className="mb-4">
-                <FormControl fullWidth variant="outlined" className="mb-6">
-                  <InputLabel>Password</InputLabel>
 
-                  <OutlinedInput
-                    type={showPassword ? "text" : "password"}
-                    label="Password"
-                    endAdornment={
-                      <InputAdornment position="end">
-                        <IconButton
-                          onClick={handleClickShowPassword}
-                          onMouseDown={handleMouseDownPassword}
-                          onMouseUp={handleMouseUpPassword}
-                          edge="end"
-                        >
-                          {showPassword ? <VisibilityOff /> : <Visibility />}
-                        </IconButton>
-                      </InputAdornment>
-                    }
-                  />
-                </FormControl>
-              </div>
-              <button className="w-full bg-green-500 hover:bg-green-600 text-white py-3 rounded-xl text-lg font-semibold transition">
-                Login
-              </button>
+              <Formik
+                initialValues={{ code: "", app_password: "" }}
+                onSubmit={async (values, {  setValues }) => {
+                  console.log(values);
+                  setvalues({ code: "", app_password: "" });
+                  
+                }}
+              >
+                {({
+                  values,
+                  errors,
+                  touched,
+                  handleChange,
+                  handleBlur,
+                  handleSubmit,
+                }) => (
+                  <form onSubmit={handleSubmit} >
+                    {/* Username */}
+
+                    <div className="mb-4">
+                      <TextField
+                        fullWidth
+                        label="Username"
+                        name="code"
+                        value={values.username}
+                        onChange={handleChange}
+                        onBlur={handleBlur}
+                        error={touched.username && Boolean(errors.username)}
+                        helperText={touched.username && errors.username}
+                      />
+                    </div>
+
+                    {/* Password */}
+
+                    <div className="mb-4">
+                      <FormControl
+                        fullWidth
+                        error={touched.password && Boolean(errors.password)}
+                      >
+                        <InputLabel>Password</InputLabel>
+
+                        <OutlinedInput
+                          name="app_password"
+                          type={showPassword ? "text" : "password"}
+                          value={values.password}
+                          onChange={handleChange}
+                          onBlur={handleBlur}
+                          label="Password"
+                          endAdornment={
+                            <InputAdornment position="end">
+                              <IconButton
+                                onClick={handleClickShowPassword}
+                                onMouseDown={handleMouseDownPassword}
+                                onMouseUp={handleMouseUpPassword}
+                                edge="end"
+                              >
+                                {showPassword ? (
+                                  <VisibilityOff />
+                                ) : (
+                                  <Visibility />
+                                )}
+                              </IconButton>
+                            </InputAdornment>
+                          }
+                        />
+
+                        {touched.password && errors.password && (
+                          <FormHelperText>{errors.password}</FormHelperText>
+                        )}
+                      </FormControl>
+                    </div>
+
+                    <Button
+                      type="submit"
+                      variant="contained"
+                      fullWidth
+                      class="w-full bg-green-500 hover:bg-green-600 
+                      text-white py-2 rounded-xl text-lg font-semibold transition"
+                    >
+                      Login
+                    </Button>
+                  </form>
+                )}
+              </Formik>
             </div>
           </div>
         </div>
